@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { background: #05070d; margin: 0; }
+  h1 { color: #9fd2ff; text-align: center; font-family: monospace; }
+  canvas { background: #05070d; }
+</style>
+</head>
+<body>
+  <h1>Wireframe Orbit</h1>
+  <canvas id="gl" width="440" height="280"></canvas>
+  <script>
+    var renderer = new THREE.WebGLRenderer();
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera();
+    var geo = new THREE.BoxGeometry(60, 60, 60);
+    var mesh = new THREE.Mesh(geo);
+    mesh.position.set(0, 0, 0);
+    var mat = new THREE.MeshBasicMaterial({color: 0x66aaff});
+    var geo2 = new THREE.TorusGeometry(45, 16, 10, 16);
+    var mesh2 = new THREE.Mesh(geo2);
+    mesh2.position.set(0, 0, 0);
+    scene.add(mesh);
+    scene.add(mesh2);
+
+    function frame() {
+      mesh.rotation.x += 0.01;
+      mesh.rotation.y += 0.017;
+      renderer.render(scene, camera);
+    }
+
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

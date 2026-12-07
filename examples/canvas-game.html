@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { background: #000; margin: 0; }
+  h1 { color: #fff; text-align: center; font-family: monospace; }
+  #score { color: #ffd75e; text-align: center; font-family: monospace; }
+  canvas { background: #0b0f1a; }
+</style>
+</head>
+<body>
+  <h1>Pen Pong</h1>
+  <div id="score">0 : 0</div>
+  <canvas id="cv" width="440" height="240"></canvas>
+  <script>
+    var cv = document.getElementById('cv');
+    var ctx = cv.getContext('2d');
+    var py = 100;
+    var bx = 220;
+    var by = 120;
+    var vx = 4;
+    var vy = 2.5;
+    var left = 0;
+    var right = 0;
+
+    function frame() {
+      ctx.fillStyle = '#0b0f1a';
+      ctx.fillRect(0, 0, 440, 240);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(10, py, 8, 44);
+      ctx.fillRect(420, 100, 8, 44);
+      ctx.fillRect(bx, by, 8, 8);
+      ctx.strokeStyle = '#444c66';
+      ctx.beginPath();
+      ctx.moveTo(220, 0);
+      ctx.lineTo(220, 240);
+      ctx.stroke();
+      bx = bx + vx;
+      by = by + vy;
+      if (by < 4) {
+        vy = -vy;
+      }
+      if (by > 232) {
+        vy = -vy;
+      }
+      if (bx < 22 && by > py - 6 && by < py + 50) {
+        vx = -vx;
+      }
+      if (bx > 414 && by > 94 && by < 150) {
+        vx = -vx;
+      }
+      if (bx < 0) {
+        right = right + 1;
+        document.getElementById('score').textContent = left + ' : ' + right;
+        bx = 220;
+        by = 120;
+      }
+      if (bx > 440) {
+        left = left + 1;
+        document.getElementById('score').textContent = left + ' : ' + right;
+        bx = 220;
+        by = 120;
+      }
+      if (py > 190) {
+        py = 190;
+      }
+      if (py < 0) {
+        py = 0;
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key == 'ArrowUp') {
+        py = py - 24;
+      }
+      if (e.key == 'ArrowDown') {
+        py = py + 24;
+      }
+    });
+
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
