@@ -31,6 +31,14 @@ class TestEndToEnd(unittest.TestCase):
         self.assertIn("up arrow", report["key_handlers"])
         self.assertIn("down arrow", report["key_handlers"])
 
+    def test_platformer_example(self):
+        project, report = build(example("platformer.html"))
+        self.assertEqual(validate_project(project.to_dict()), [])
+        self.assertEqual(report["frame_functions"], ["frame"])
+        for key in ("left arrow", "right arrow", "space"):
+            self.assertIn(key, report["key_handlers"])
+        self.assertEqual(report["warnings"], [])
+
     def test_three_d_example_autodetected(self):
         project, report = build(example("three-d.html"))
         self.assertEqual(validate_project(project.to_dict()), [])

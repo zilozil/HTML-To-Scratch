@@ -71,14 +71,32 @@ compiler runs pen-heavy projects much faster than the Scratch editor. Enable
 
 ## 4. Try the included examples
 
+Convert all examples at once:
+
 ```sh
 make examples        # converts examples/ into build/
 ```
+
+Or convert each one individually in the terminal:
+
+```sh
+mkdir -p build
+python3 bin/html2scratch examples/dom.html -o build/dom.sb3
+python3 bin/html2scratch examples/canvas-game.html -o build/canvas-game.sb3
+python3 bin/html2scratch examples/platformer.html -o build/platformer.sb3
+python3 bin/html2scratch examples/three-d.html -o build/three-d.sb3
+```
+
+(If you ran `sudo make install`, you can drop the `python3 bin/` prefix:
+`html2scratch examples/platformer.html -o build/platformer.sb3`.)
+
+Then load the `.sb3` files as described in step 3 and press the green flag.
 
 | File | What you should see |
 |---|---|
 | `build/dom.sb3` | A dark page with a heading; click **Click me** and the counter text updates live |
 | `build/canvas-game.sb3` | A pong game; **up/down arrows** move your paddle, the ball bounces and the score updates |
+| `build/platformer.sb3` | **Pen Jumper** platformer; **left/right arrows** move, **space** jumps, collect all 3 coins to win |
 | `build/three-d.sb3` | A spinning 3D wireframe; **arrows** orbit, **z/x** zoom, **space** toggles auto-spin, **mouse drag** orbits |
 
 ## 5. Write pages that convert well

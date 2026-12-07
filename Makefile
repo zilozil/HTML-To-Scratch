@@ -16,6 +16,7 @@ examples:
 	@mkdir -p build
 	$(PYTHON) bin/html2scratch examples/dom.html -o build/dom.sb3
 	$(PYTHON) bin/html2scratch examples/canvas-game.html -o build/canvas-game.sb3
+	$(PYTHON) bin/html2scratch examples/platformer.html -o build/platformer.sb3
 	$(PYTHON) bin/html2scratch examples/three-d.html -o build/three-d.sb3
 	@echo "Examples written to build/ - open them in Scratch or TurboWarp."
 

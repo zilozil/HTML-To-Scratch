@@ -104,6 +104,7 @@ auto-spin, **mouse drag** orbits.
 |---|---|
 | `examples/dom.html` | DOM page, CSS styling, `onclick`, live text + style updates |
 | `examples/canvas-game.html` | 2D canvas game: rAF loop, keyboard input, paths, collisions |
+| `examples/platformer.html` | 2D platformer: gravity, jumping, platforms, collectible coins, win state |
 | `examples/three-d.html` | three.js meshes, auto-detected 3D mode with orbit controls |
 
 ```sh
