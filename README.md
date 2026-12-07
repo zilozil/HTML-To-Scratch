@@ -23,6 +23,9 @@ Or run it directly without installing:
 python3 bin/html2scratch page.html
 ```
 
+Step-by-step instructions with troubleshooting are in
+[INSTRUCTIONS.md](INSTRUCTIONS.md).
+
 ## Usage
 
 ```sh
