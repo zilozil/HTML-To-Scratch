@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { background: #101828; color: #e8eef7; font-family: monospace; }
+  h1 { color: #7cb3ff; text-align: center; }
+  #msg { background: #223; padding: 8px; border: 1px solid #446; }
+  button { background: #2f7cf6; color: white; padding: 6px 14px; }
+</style>
+</head>
+<body>
+  <h1>Hello from HTML</h1>
+  <p>This page was converted to a Scratch project. Click the button!</p>
+  <div id="msg">count: 0</div>
+  <button onclick="go()">Click me</button>
+  <script>
+    var count = 0;
+    function go() {
+      count = count + 1;
+      var el = document.getElementById('msg');
+      el.textContent = 'count: ' + count;
+      if (count >= 5) {
+        el.style.background = '#263c26';
+        el.style.color = '#7dff9a';
+      }
+    }
+  </script>
+</body>
+</html>

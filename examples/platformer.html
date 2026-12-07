@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { background: #0a0e1a; margin: 0; }
+  h1 { color: #9fd2ff; text-align: center; font-family: monospace; }
+  #score { color: #ffd75e; text-align: center; font-family: monospace; }
+  canvas { background: #101828; }
+</style>
+</head>
+<body>
+  <h1>Pen Jumper</h1>
+  <div id="score">collect 3 coins - arrows to move, space to jump</div>
+  <canvas id="cv" width="440" height="260"></canvas>
+  <script>
+    var cv = document.getElementById('cv');
+    var ctx = cv.getContext('2d');
+    var px = 20;
+    var py = 228;
+    var vy = 0;
+    var grounded = 0;
+    var c1 = 0;
+    var c2 = 0;
+    var c3 = 0;
+    var coins = 0;
+
+    function frame() {
+      ctx.fillStyle = '#101828';
+      ctx.fillRect(0, 0, 440, 260);
+      ctx.fillStyle = '#7dff9a';
+      ctx.fillRect(0, 244, 440, 16);
+      ctx.fillRect(80, 200, 70, 8);
+      ctx.fillRect(210, 160, 70, 8);
+      ctx.fillRect(330, 120, 70, 8);
+      if (c1 == 0) {
+        ctx.fillStyle = '#ffd75e';
+        ctx.fillRect(106, 178, 8, 8);
+      }
+      if (c2 == 0) {
+        ctx.fillStyle = '#ffd75e';
+        ctx.fillRect(238, 138, 8, 8);
+      }
+      if (c3 == 0) {
+        ctx.fillStyle = '#ffd75e';
+        ctx.fillRect(358, 98, 8, 8);
+      }
+      ctx.fillStyle = '#2f7cf6';
+      ctx.fillRect(px, py, 16, 16);
+
+      vy = vy + 1;
+      py = py + vy;
+      grounded = 0;
+      if (py >= 228) {
+        py = 228;
+        vy = 0;
+        grounded = 1;
+      }
+      if (px > 70 && px < 138 && py > 182 && py < 204 && vy >= 0) {
+        py = 184;
+        vy = 0;
+        grounded = 1;
+      }
+      if (px > 200 && px < 268 && py > 142 && py < 164 && vy >= 0) {
+        py = 144;
+        vy = 0;
+        grounded = 1;
+      }
+      if (px > 320 && px < 388 && py > 102 && py < 124 && vy >= 0) {
+        py = 104;
+        vy = 0;
+        grounded = 1;
+      }
+      if (px < 0) {
+        px = 0;
+      }
+      if (px > 424) {
+        px = 424;
+      }
+      if (c1 == 0 && px > 96 && px < 122 && py > 168 && py < 196) {
+        c1 = 1;
+        coins = coins + 1;
+      }
+      if (c2 == 0 && px > 228 && px < 254 && py > 128 && py < 156) {
+        c2 = 1;
+        coins = coins + 1;
+      }
+      if (c3 == 0 && px > 348 && px < 374 && py > 88 && py < 116) {
+        c3 = 1;
+        coins = coins + 1;
+      }
+      if (coins == 3) {
+        document.getElementById('score').textContent = 'YOU WIN!';
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key == 'ArrowLeft') {
+        px = px - 5;
+      }
+      if (e.key == 'ArrowRight') {
+        px = px + 5;
+      }
+      if (e.key == ' ' && grounded == 1) {
+        vy = -14;
+        grounded = 0;
+      }
+    });
+
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
